@@ -1,0 +1,674 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>한모금 무선 고양이 정수기 · 상세페이지 v4</title>
+<meta name="render-fonts" content="Noto Sans KR:400,500,700;Jua:400">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=block" rel="stylesheet">
+<link rel="stylesheet" href="../_base.css">
+<style>
+  /* Direction: a cat-parent guide. Jua (400 only, never bolded) for headlines; Noto Sans KR does all reading and emphasis. */
+  :root { --bg: #FBF8F1; --soft: #FAEFC8; --paper: #FFFFFF; --ink: #26231F; --mute: #6B665F; --line: #E3DACA; --accent: #855700; --butter: #F2CF5B;
+          --body: "Noto Sans KR", sans-serif; --round: "Jua", sans-serif; }
+  body { letter-spacing: -0.02em; }
+
+  .sec { padding-top: 120px; padding-bottom: 128px; }
+  .soft { background: var(--soft); }
+  .tag { display: inline-block; padding: 6px 16px; border-radius: 20px; background: var(--butter); font-size: 21px; font-weight: 700; }
+  .soft .tag { background: var(--ink); color: var(--butter); }
+  .title { margin-top: 22px; font-family: var(--round); font-weight: 400; font-size: 50px; line-height: 1.3; letter-spacing: -0.01em; }
+  .body { margin-top: 24px; color: var(--mute); max-width: 640px; line-height: 1.75; }
+  .fig { margin-top: 64px; }
+  .cap { margin-top: 16px; }
+
+  /* hero */
+  .hero-top { background: var(--butter); padding-top: 48px; padding-bottom: 72px; }
+  .brand { font-family: var(--round); font-size: 32px; }
+  .brand small { font-family: var(--body); font-size: 21px; font-weight: 500; margin-left: 12px; }
+  .hero h1 { margin-top: 72px; font-family: var(--round); font-weight: 400; font-size: 68px; line-height: 1.22; letter-spacing: -0.02em; }
+  .hero .lead { margin-top: 28px; font-size: 24px; line-height: 1.65; max-width: 620px; }
+  .pills { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 40px; }
+  .pills li { padding: 10px 20px; border: 2px solid var(--ink); border-radius: 28px; font-size: 22px; font-weight: 700; background: var(--bg); }
+  .pills li span { font-weight: 400; color: var(--mute); margin-left: 6px; }
+  .hero .foot { padding-top: 16px; padding-bottom: 120px; }
+
+  /* self check */
+  .check { margin-top: 48px; background: var(--paper); border-radius: 28px; padding: 16px 40px; }
+  .check li { display: grid; grid-template-columns: 56px 1fr; align-items: center; padding: 24px 0; border-bottom: 1.5px dashed var(--line); font-size: 24px; font-weight: 500; }
+  .check li:last-child { border-bottom: 0; }
+  .check i { width: 32px; height: 32px; border: 2.5px solid var(--ink); border-radius: 8px; }
+  .verdict { margin-top: 48px; font-family: var(--round); font-size: 36px; line-height: 1.45; }
+  .verdict em { font-style: normal; background: linear-gradient(transparent 60%, #FFFFFF 60%); }
+
+  .badges { display: flex; gap: 12px; margin-top: 32px; }
+  .badges li { flex: 1; padding: 24px 28px; border-radius: 24px; background: var(--paper); border: 1.5px solid var(--line); }
+  .badges h3 { font-size: 25px; font-weight: 700; }
+  .badges p { margin-top: 6px; font-size: 21px; color: var(--mute); line-height: 1.55; }
+
+  /* floor plan */
+  .plan { display: block; margin-top: 56px; }
+  .plan text { font-family: var(--body); letter-spacing: -0.02em; }
+  .spots { display: grid; grid-template-columns: 1fr 1fr; column-gap: 40px; margin-top: 40px; }
+  .spots h3 { padding-bottom: 12px; border-bottom: 2px solid var(--ink); font-size: 22px; font-weight: 700; }
+  .spots li { display: grid; grid-template-columns: 44px 1fr; padding: 16px 0; border-bottom: 1px solid var(--line); }
+  .spots li i { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-size: 19px; line-height: 1; font-weight: 700; background: var(--butter); border: 2px solid var(--ink); }
+  .spots li i.x { background: transparent; border: 2px dashed var(--mute); color: var(--mute); }
+  .spots b { display: block; font-size: 23px; font-weight: 700; }
+  .spots span { display: block; margin-top: 2px; font-size: 21px; color: var(--mute); line-height: 1.5; }
+
+  .svgbox { display: block; margin-top: 56px; }
+  .svgbox text { font-family: var(--body); letter-spacing: -0.02em; }
+
+  /* cleaning + care strip */
+  .parts { display: grid; gap: 12px; margin-top: 40px; }
+  .parts li { display: grid; grid-template-columns: 56px 120px 1fr; align-items: baseline; column-gap: 8px; padding: 24px 28px; border-radius: 24px; background: var(--paper); border: 1.5px solid var(--line); }
+  .parts .n { font-family: var(--round); font-size: 24px; color: var(--accent); }
+  .parts h3 { font-family: var(--round); font-weight: 400; font-size: 30px; }
+  .parts p { font-size: 24px; color: var(--mute); line-height: 1.55; }
+  .parts .ok { grid-column: 3; justify-self: start; margin-top: 10px; font-size: 21px; font-weight: 700; padding: 4px 12px; border: 1.5px solid var(--ink); border-radius: 14px; }
+  .parts .no { border-style: dashed; color: var(--mute); border-color: var(--mute); }
+  .strip { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 72px; }
+  .strip::before { content: ""; position: absolute; left: 14px; right: 0; top: 13px; height: 3px; background: var(--ink); }
+  .strip li { position: relative; padding-top: 52px; padding-right: 12px; }
+  .strip li::before { content: ""; position: absolute; left: 0; top: 0; width: 28px; height: 28px; border-radius: 50%; background: var(--butter); border: 3px solid var(--ink); }
+  .strip b { font-family: var(--round); font-weight: 400; font-size: 32px; }
+  .strip h3 { margin-top: 6px; font-size: 24px; font-weight: 700; }
+  .strip p { margin-top: 4px; font-size: 24px; color: var(--mute); line-height: 1.5; }
+  .strip + .cap { margin-top: 40px; }
+  .setup { margin-top: 48px; display: grid; gap: 12px; }
+  .setup li { display: grid; grid-template-columns: 64px 1fr; align-items: start; padding: 24px 28px; border-radius: 24px; background: var(--paper); border: 1.5px solid var(--line); }
+  .setup b { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--butter); border: 2px solid var(--ink); font-family: var(--round); font-weight: 400; font-size: 24px; }
+  .setup h3 { font-size: 24px; font-weight: 700; line-height: 1.45; }
+  .setup p { margin-top: 4px; font-size: 24px; color: var(--mute); line-height: 1.55; }
+  .modes { width: 100%; margin-top: 40px; border-collapse: collapse; border-top: 2px solid var(--ink); }
+  .modes th, .modes td { padding: 20px 0; border-bottom: 1px solid var(--line); text-align: left; font-size: 24px; line-height: 1.5; vertical-align: top; }
+  .modes thead th { font-size: 21px; font-weight: 700; color: var(--mute); }
+  .modes tbody th { width: 120px; font-family: var(--round); font-weight: 400; font-size: 26px; }
+  .modes td:last-child { width: 140px; text-align: right; font-weight: 700; }
+  .modes tr.hl td:last-child, .modes tr.hl th { color: var(--accent); }
+
+  /* chat-style FAQ */
+  .chat { margin-top: 56px; display: grid; gap: 16px; }
+  .chat .q, .chat .a { max-width: 600px; padding: 22px 28px; border-radius: 28px; font-size: 24px; line-height: 1.6; }
+  .chat .q { justify-self: start; background: var(--butter); border-bottom-left-radius: 6px; font-weight: 700; }
+  .chat .a { justify-self: end; background: var(--paper); border: 1.5px solid var(--line); border-bottom-right-radius: 6px; }
+  .chat .a + .q { margin-top: 20px; }
+  .chat small { display: block; font-size: 21px; font-weight: 700; color: var(--accent); margin-bottom: 4px; }
+  .chat .q small { color: #5A4A10; }
+
+  .info { width: 100%; margin-top: 40px; border-collapse: collapse; border-top: 2px solid var(--ink); font-size: 21px; }
+  .info th, .info td { padding: 18px 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; line-height: 1.55; }
+  .info th { width: 210px; padding-right: 24px; font-weight: 500; color: var(--mute); }
+
+  .closing { position: relative; }
+  .closing::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(38,35,31,.82), rgba(38,35,31,.4) 34%, rgba(38,35,31,0) 60%); }
+  .closing .over { position: absolute; z-index: 1; left: 64px; right: 64px; bottom: 72px; color: #fff; }
+  .closing .over p { font-size: 23px; }
+  .closing .over h2 { margin-top: 10px; font-family: var(--round); font-weight: 400; font-size: 60px; line-height: 1.25; }
+  /* v3: yellow kept for hero + checklist; other bands go cream */
+  .cream { background: #F6F1E6; }
+
+  /* v3: three reasons right under the hero photo */
+  .why { margin-top: 64px; padding: 44px 44px 36px; border-radius: 32px; background: var(--paper); border: 2px solid var(--ink); }
+  .why h2 { font-family: var(--round); font-weight: 400; font-size: 44px; line-height: 1.3; }
+  .why ol { margin-top: 28px; }
+  .why li { display: grid; grid-template-columns: 64px 1fr; padding: 20px 0; border-top: 1.5px dashed var(--line); }
+  .why li b { grid-row: span 2; font-family: var(--round); font-weight: 400; font-size: 30px; color: var(--accent); }
+  .why h3 { font-size: 26px; font-weight: 700; }
+  .why p { margin-top: 2px; font-size: 22px; color: var(--mute); line-height: 1.5; }
+  .hero .foot { padding-top: 24px; }
+
+  /* v3: care detail */
+  .sub { margin-top: 72px; font-family: var(--round); font-weight: 400; font-size: 34px; }
+  .sub small { margin-left: 10px; font-family: var(--body); font-size: 21px; font-weight: 700; color: var(--accent); }
+  .pump { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 24px; }
+  .pump li { padding: 22px 20px; border-radius: 24px; background: var(--paper); border: 1.5px solid var(--line); }
+  .pump b { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--butter); border: 2px solid var(--ink); font-family: var(--round); font-weight: 400; font-size: 24px; }
+  .pump h4 { margin: 14px 0 0; font-size: 24px; font-weight: 700; }
+  .pump p { margin-top: 4px; font-size: 21px; color: var(--mute); line-height: 1.5; }
+  .sub + .strip { margin-top: 40px; }
+  .cost { width: 100%; margin-top: 24px; border-collapse: collapse; border-top: 2px solid var(--ink); background: var(--paper); }
+  .cost th, .cost td { padding: 18px 24px; border-bottom: 1px solid var(--line); text-align: left; font-size: 23px; }
+  .cost th { width: 280px; font-weight: 500; color: var(--mute); }
+  .cost td { font-weight: 700; }
+  .cost tr.tbd td { color: var(--mute); font-weight: 500; }
+
+  /* v3.1: icon-led lower half */
+  .ic { display: block; width: 56px; height: 56px; flex: none; }
+  .why li { grid-template-columns: 72px 1fr; }
+  .why li .ic { grid-row: span 2; width: 52px; height: 52px; }
+  .tag .ic { display: inline-block; width: 24px; height: 24px; margin: -4px 6px -6px -4px; }
+  .filter4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 48px; }
+  .filter4 li { display: flex; flex-direction: column; align-items: center; padding: 28px 8px 24px; border-radius: 24px; background: var(--paper); border: 1.5px solid var(--line); text-align: center; }
+  .filter4 .ic { margin: 0 auto; width: 64px; height: 64px; }
+  .filter4 span { display: block; margin-top: 16px; font-size: 19px; color: var(--mute); }
+  .filter4 b { display: block; margin-top: 4px; font-family: var(--round); font-weight: 400; font-size: 30px; }
+  .chips { display: flex; gap: 12px; margin-top: 32px; }
+  .chips li { flex: 1; display: flex; align-items: center; gap: 16px; padding: 20px 24px; border-radius: 24px; background: var(--paper); border: 1.5px solid var(--line); }
+  .chips b { font-family: var(--round); font-weight: 400; font-size: 28px; }
+  .sub { display: flex; align-items: center; gap: 12px; }
+  .sub .ic { width: 44px; height: 44px; }
+  .flow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; margin-top: 24px; }
+  .flow.three { grid-template-columns: repeat(3, 1fr); margin-top: 48px; }
+  .flow li { position: relative; padding: 28px 12px 22px; border-radius: 24px; background: var(--paper); border: 1.5px solid var(--line); text-align: center; }
+  .flow li + li::before { content: "→"; position: absolute; left: -24px; top: 50%; transform: translateY(-50%); font-size: 24px; font-weight: 700; }
+  .flow .ic { margin: 0 auto; width: 64px; height: 64px; }
+  .flow b { display: block; margin-top: 12px; font-family: var(--round); font-weight: 400; font-size: 26px; }
+  .cycle { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 32px; }
+  .cycle::before { content: ""; position: absolute; left: 12.5%; right: 12.5%; top: 32px; height: 3px; background: var(--ink); }
+  .cycle li { position: relative; text-align: left; }
+  .cycle .ic { width: 64px; height: 64px; background: var(--bg); border-radius: 50%; }
+  .cream .cycle .ic { background: #F6F1E6; }
+  .cycle span { display: block; margin-top: 14px; font-family: var(--round); font-size: 30px; }
+  .cycle b { display: block; font-size: 23px; font-weight: 700; color: var(--mute); }
+  .stats { display: grid; grid-template-columns: 1fr 1fr 1.3fr; gap: 12px; margin-top: 24px; }
+  .stats li { padding: 24px 26px; border-radius: 24px; background: var(--paper); border: 2px solid var(--ink); }
+  .stats span { display: block; font-size: 21px; font-weight: 700; color: var(--mute); }
+  .stats b { display: block; margin-top: 6px; font-family: var(--round); font-weight: 400; font-size: 44px; line-height: 1.1; }
+  .stats small { font-size: 24px; margin-left: 2px; }
+  .stats li.tbd { border: 1.5px dashed var(--mute); }
+  .stats li.tbd b { font-size: 30px; color: var(--mute); margin-top: 12px; }
+  .modes2 { display: grid; gap: 12px; margin-top: 40px; }
+  .modes2 li { display: grid; grid-template-columns: 64px 1fr auto; align-items: center; gap: 20px; padding: 22px 28px; border-radius: 24px; background: var(--paper); border: 1.5px solid var(--line); }
+  .modes2 li.hl { border: 2px solid var(--ink); }
+  .modes2 span { display: block; font-size: 21px; font-weight: 700; color: var(--mute); }
+  .modes2 b { font-family: var(--round); font-weight: 400; font-size: 28px; }
+  .modes2 p { font-family: var(--round); font-size: 36px; }
+  .modes2 li.hl p { color: var(--accent); }
+  .modes2 sup { font-size: 21px; }
+  .chat .q, .chat .a { font-size: 25px; }
+  .chat .q::before { content: "Q. "; color: #5A4A10; }
+  .recap { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 28px; }
+  .recap li { padding: 28px 12px 24px; border-radius: 24px; border: 2px solid var(--ink); background: var(--paper); text-align: center; }
+  .recap .ic { margin: 0 auto; width: 64px; height: 64px; }
+  .recap b { display: block; margin-top: 12px; font-family: var(--round); font-weight: 400; font-size: 32px; }
+  .recap span { display: block; font-size: 21px; color: var(--mute); }
+  /* center the 860px canvas in wide windows */
+
+  /* v3.2: break the white-card run */
+  .chips { gap: 0; margin-top: 32px; border-top: 2px solid var(--ink); border-bottom: 1px solid var(--line); }
+  .chips li { background: none; border: 0; border-radius: 0; padding: 18px 0; }
+  .chips li + li { padding-left: 28px; border-left: 1px solid var(--line); }
+  .stats { gap: 0; border-top: 2px solid var(--ink); border-bottom: 1px solid var(--line); }
+  .stats li, .stats li.tbd { background: none; border: 0; border-radius: 0; padding: 22px 24px 20px 0; }
+  .stats li + li { padding-left: 24px; border-left: 1px solid var(--line); }
+  .stats b { font-size: 56px; }
+  .stats { grid-template-columns: 0.8fr 1fr 1.1fr 1.3fr; }
+  .stats b { font-size: 46px; }
+  .stats li.hl b { color: var(--accent); }
+  .stats b { white-space: nowrap; }
+  .stats li:last-child { padding-right: 0; }
+  .stats li.hl b { font-size: 40px; }
+  .stats li.tbd { padding-left: 24px; border-left: 1px solid var(--line); }
+  .stats li.tbd b { margin-top: 10px; }
+  .proof .tag { color: var(--ink); }
+  .flow.three li { background: none; border: 0; padding-top: 8px; }
+  .flow.three .ic { width: 88px; height: 88px; padding: 12px; border-radius: 50%; background: var(--paper); border: 2px solid var(--ink); }
+
+  /* v3.2: proof band */
+  .proof { background: var(--ink); color: #FBF8F1; }
+  .proof .body { color: #D9D3C7; }
+  .pf { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 48px; }
+  .pf li { padding: 28px 28px 24px; border-radius: 24px; border: 1.5px solid #5A544C; }
+  .pf .st { display: inline-block; padding: 4px 12px; border-radius: 14px; border: 1.5px dashed #BDB5A8; font-size: 21px; color: #E6E0D5; }
+  .pf h3 { display: flex; align-items: center; gap: 10px; margin-top: 18px; font-size: 26px; font-weight: 700; }
+  .pf h3 .ic { width: 44px; height: 44px; background: #FBF8F1; border-radius: 50%; }
+  .pf .big { margin-top: 8px; font-family: var(--round); font-size: 72px; line-height: 1.1; color: var(--butter); }
+  .pf .big small { margin-left: 6px; font-size: 28px; }
+  .pf dl { margin-top: 16px; border-top: 1px solid #5A544C; }
+  .pf dl div { display: grid; grid-template-columns: 72px 1fr; gap: 8px; padding: 10px 0; border-bottom: 1px solid #3E3A35; font-size: 21px; line-height: 1.45; }
+  .pf dt { color: #BDB5A8; }
+  .pf dd { margin: 0; }
+  .fine { padding-top: 8px; padding-bottom: 96px; }
+  /* v3.2 phone type: body 24, notes 20 */
+  body { font-size: 24px; }
+  .note { font-size: 20px; line-height: 1.55; }
+  /* v4: product info, closing, rhythm */
+  .sec { padding-top: 104px; padding-bottom: 104px; }
+  .hero .foot { padding-bottom: 96px; }
+  .spec .info th { color: var(--ink); font-weight: 700; }
+  .spec .info td { color: var(--mute); }
+  .spec .info tr.tbd th, .spec .info tr.tbd td { color: var(--accent); }
+  .closing2 { background: var(--butter); padding-top: 96px; padding-bottom: 88px; }
+  .closing2 .brand small { color: var(--ink); }
+  .closing2 h2 { margin-top: 40px; font-family: var(--round); font-weight: 400; font-size: 72px; line-height: 1.2; letter-spacing: -0.02em; }
+  .closing2 .recap { margin-top: 44px; }
+  .closing2 .recap li { background: var(--bg); }
+  .closing2 .fine2 { margin-top: 32px; font-size: 20px; color: #5A4A1E; }
+  .assembly { margin-top: 44px; }
+  .assembly > .cap { margin-top: 24px; }
+  .assembly-board { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; padding: 38px 34px; background: #F9EBBD; border: 1px solid #DBC886; border-radius: 24px; }
+  .assembly-drawing, .assembly-labels { display: grid; grid-template-rows: 58px 53px 98px 107px; gap: 18px; }
+  .assembly-drawing > div { align-self: center; justify-self: center; position: relative; }
+  .assembly-drawing .tray { width: 100%; height: 43px; border: 2px solid var(--ink); border-radius: 50%; background: #E1E3E0; box-shadow: 0 6px 0 #B2B8B2, 0 7px 0 var(--ink); }
+  .assembly-drawing .tray::after { content: ""; position: absolute; inset: 10px 40%; border: 1px solid #777A76; border-radius: 50%; background: #F5F6F2; }
+  .assembly-drawing .insert { width: 58%; height: 33px; border: 2px solid var(--ink); border-radius: 50%; background: repeating-linear-gradient(165deg,#E7DEC8 0 5px,#C6B895 5px 6px); box-shadow: 0 5px 0 #C6B895, 0 6px 0 var(--ink); }
+  .assembly-drawing .module { width: 73%; height: 70px; padding: 0 14px; display: flex; align-items: center; justify-content: space-between; border: 2px solid var(--ink); border-radius: 13px; background: #FCFAF2; box-shadow: 0 5px 0 #D8CEAA; font-size: 16px; }
+  .assembly-drawing .module span { border: 1px solid var(--ink); border-radius: 12px; padding: 0 6px; }
+  .assembly-drawing .tank { width: 94%; align-self: stretch; display: grid; align-content: space-evenly; border: 2px solid var(--ink); border-radius: 14px 14px 34px 34px; background: #FFF8DF; font-size: 17px; font-weight: 700; padding: 0 16px; }
+  .assembly-drawing .tank span { border-top: 1px dashed #857445; text-align: right; }
+  .assembly-labels li { align-self: center; padding-left: 18px; border-left: 1px solid #9B8751; line-height: 1.4; }
+  .assembly-labels b { display: block; font-size: 23px; }
+  .assembly-labels span { display: block; color: var(--mute); font-size: 19px; margin-top: 3px; }
+
+  @media (max-width: 859px) {
+    body { overflow-wrap: break-word; }
+    .wrap { padding-inline: clamp(24px, 7vw, 64px); }
+  }
+
+  @media (max-width: 859px) {
+    .plan, .svgbox { max-width: 100%; height: auto; }
+    .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .stats li:nth-child(3) { padding-left: 0; border-left: 0; }
+    .stats li:nth-child(n+3) { border-top: 1px solid var(--line); }
+    .assembly-board { gap: 18px; }
+    .assembly-drawing .module { width: 94%; }
+  }
+  @media (max-width: 700px) {
+    body { font-size: 18px; }
+    .sec, .hero-top, .closing2 { padding-block: 48px; }
+    .hero h1, .closing2 h2 { margin-top: 28px; font-size: clamp(41px, 8vw, 58px); }
+    .title, .why h2 { font-size: clamp(31px, 6vw, 42px); }
+    .hero .lead { margin-top: 16px; font-size: 18px; }
+    .brand small, .tag, .note, .closing2 .fine2 { font-size: 15px; }
+    .tag .ic { width: 19px; height: 19px; margin-bottom: -4px; }
+    .pills { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 24px; gap: 8px; }
+    .pills li { font-size: 17px; padding: 8px 11px; border-radius: 16px; }
+    .pills li span { display: block; margin-left: 0; font-size: 14px; }
+    .why { margin-top: 32px; padding: 22px 18px; border-radius: 20px; }
+    .why li { grid-template-columns: 38px 1fr; column-gap: 8px; padding-block: 13px; }
+    .why li .ic { width: 34px; height: 34px; }
+    .why h3, .badges h3 { font-size: 18px; }
+    .why p, .badges p, .spots span { font-size: 16px; }
+    .hero .foot { padding-bottom: 48px; }
+    .check { padding: 8px 18px; margin-top: 26px; }
+    .check li { grid-template-columns: 31px 1fr; font-size: 17px; padding-block: 15px; }
+    .check i { width: 20px; height: 20px; border-width: 2px; }
+    .verdict, .sub { margin-top: 28px; font-size: 25px; }
+    .sub small { font-size: 15px; margin-left: 0; }
+    .sub .ic { width: 34px; height: 34px; }
+    .spots, .pf { grid-template-columns: 1fr; gap: 22px; margin-top: 28px; }
+    .spots h3, .spots b { font-size: 18px; }
+    .spots li { padding-block: 12px; }
+    .plan, .fig { margin-top: 30px; }
+    .badges { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    .filter4, .recap, .flow:not(.three), .cycle { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .filter4 li, .recap li, .flow li { padding: 14px 8px; border-radius: 16px; }
+    .filter4 .ic, .recap .ic, .flow .ic, .cycle .ic { width: 44px; height: 44px; }
+    .filter4 span, .recap span { margin-top: 6px; font-size: 15px; }
+    .filter4 b, .recap b, .flow b, .chips b { font-size: 22px; }
+    .chips li { gap: 7px; padding: 10px; }
+    .chips .ic { width: 30px; height: 30px; }
+    .flow.three { gap: 8px; }
+    .flow.three .ic { width: 50px; height: 50px; padding: 6px; }
+    .flow.three b { font-size: 17px; }
+    .flow li + li::before, .cycle::before { content: none; }
+    .cycle li { padding: 4px 8px 8px 0; border-bottom: 1px solid var(--line); }
+    .cycle span { margin-top: 4px; font-size: 22px; }
+    .cycle b, .stats span { font-size: 16px; }
+    .stats li, .stats li.tbd { padding: 12px 8px 12px 0; }
+    .stats li + li { padding-left: 12px; }
+    .stats b, .stats li.hl b { font-size: clamp(23px, 5.4vw, 34px); }
+    .stats small { font-size: 15px; }
+    .modes2 li { grid-template-columns: 34px minmax(0, 1fr) auto; gap: 8px; padding: 14px 12px; }
+    .modes2 .ic { width: 32px; height: 32px; }
+    .modes2 span, .modes2 sup { font-size: 15px; }
+    .modes2 b { font-size: 18px; }
+    .modes2 p { font-size: 22px; white-space: nowrap; }
+    .assembly { margin-top: 28px; }
+    .assembly-board { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 11px; padding: 16px 12px; border-radius: 16px; }
+    .assembly-drawing, .assembly-labels { grid-template-rows: 62px 74px 90px 94px; gap: 8px; }
+    .assembly-drawing .module { flex-direction: column; justify-content: center; gap: 5px; padding: 4px; font-size: 11px; }
+    .assembly-drawing .tank { padding-inline: 7px; font-size: 12px; }
+    .assembly-labels li { padding-left: 8px; }
+    .assembly-labels b { font-size: 16px; }
+    .assembly-labels span { font-size: 14px; }
+    .pf h3 { font-size: 21px; }
+    .pf .st, .pf dl div { font-size: 16px; }
+    .pf dl div { grid-template-columns: 50px 1fr; }
+    .pf .big { font-size: 56px; }
+    .chat { gap: 10px; margin-top: 28px; }
+    .chat .q, .chat .a { max-width: 94%; padding: 12px 14px; font-size: 17px; }
+    .chat .a + .q { margin-top: 12px; }
+    .info { font-size: 16px; margin-top: 24px; }
+    .info th { width: 30%; padding-right: 10px; }
+    .closing2 .recap { margin-top: 26px; }
+  }
+
+@media(max-width:700px) {
+  .hero h1 { font-size: clamp(34px, 8vw, 53px); line-height: 1.25; }
+  .why h2, .title { text-wrap: balance; }
+  .chat .q, .chat .a { padding-block: 14px; }
+}
+
+.buyer-answers { margin-top: 36px; border-top: 1px solid var(--line); }
+.buyer-answers div { padding: 22px 0; border-bottom: 1px solid var(--line); }
+.buyer-answers dt { font-weight: 700; }
+.buyer-answers dd { margin-top: 6px; color: var(--mute); max-width: 46ch; }
+.hero .foot { padding-bottom: 72px; }
+.cream:has(.buyer-answers), .soft:has(.check) { padding-block: 88px; }
+@media(max-width:700px) {
+  .buyer-answers { margin-top: 24px; }
+  .buyer-answers div { padding-block: 15px; }
+  .hero .foot { padding-bottom: 38px; }
+  .cream:has(.buyer-answers), .soft:has(.check) { padding-block: 44px; }
+}
+</style>
+<link rel="stylesheet" href="../_detail-view.css">
+<link rel="icon" href="data:,"></head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- Hanmogeum icon set: 48 grid, 2.4 ink line, offset butter spot -->
+    <symbol id="i-plug" viewBox="0 0 48 48"><circle cx="29" cy="29" r="15" fill="#F2CF5B"/><g fill="none" stroke="#26231F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="15" y="13" width="18" height="14" rx="3"/><path d="M20 7v6M28 7v6M24 27v6q0 6-6 6h-6"/><path d="M8 42 40 8"/></g></symbol>
+    <symbol id="i-bowl" viewBox="0 0 48 48"><circle cx="29" cy="29" r="15" fill="#F2CF5B"/><g fill="none" stroke="#26231F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 24h38M8 24l4 14h24l4-14"/><path d="M15 17q9-7 18 0"/><path d="M24 8v4"/></g></symbol>
+    <symbol id="i-split" viewBox="0 0 48 48"><circle cx="29" cy="29" r="15" fill="#F2CF5B"/><g fill="none" stroke="#26231F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 9h32"/><rect x="10" y="16" width="28" height="15" rx="3"/><rect x="19" y="36" width="10" height="8" rx="2"/></g></symbol>
+    <symbol id="i-hair" viewBox="0 0 48 48"><circle cx="29" cy="29" r="15" fill="#F2CF5B"/><g fill="none" stroke="#26231F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 20c4-8 7 8 11 0s7 8 11 0 7 8 10 0"/><path d="M8 32c4-8 7 8 11 0s7 8 11 0 7 8 10 0"/></g></symbol>
+    <symbol id="i-search" viewBox="0 0 48 48"><circle cx="29" cy="29" r="15" fill="#F2CF5B"/><g fill="none" stroke="#26231F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="21" cy="21" r="11"/><path d="M29 29l11 11"/></g></symbol>
+    <symbol id="i-smell" viewBox="0 0 48 48"><circle cx="29" cy="29" r="15" fill="#F2CF5B"/><g fill="none" stroke="#26231F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 40c-4-5 4-9 0-14s4-9 0-14"/><path d="M24 40c-4-5 4-9 0-14s4-9 0-14"/><path d="M34 40c-4-5 4-9 0-14s4-9 0-14"/></g></symbol>
+    <symbol id="i-drop" viewBox="0 0 48 48"><circle cx="29" cy="29" r="15" fill="#F2CF5B"/><g fill="none" stroke="#26231F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 6S12 20 12 28a12 12 0 0 0 24 0C36 20 24 6 24 6z"/><path d="M18 30a6 6 0 0 0 5 5"/></g></symbol>
+    <symbol id="i-cup" viewBox="0 0 48 48"><circle cx="29" cy="29" r="15" fill="#F2CF5B"/><g fill="none" stroke="#26231F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M11 10h26l-3 30H14z"/><path d="M13 22q5-4 11 0t11 0"/></g></symbol>
+    <symbol id="i-sponge" viewBox="0 0 48 48"><circle cx="29" cy="29" r="15" fill="#F2CF5B"/><g fill="none" stroke="#26231F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="15" width="34" height="19" rx="5"/><circle cx="16" cy="24" r="2"/><circle cx="25" cy="21" r="2"/><circle cx="32" cy="27" r="2"/></g></symbol>
+    <symbol id="i-brush" viewBox="0 0 48 48"><circle cx="29" cy="29" r="15" fill="#F2CF5B"/><g fill="none" stroke="#26231F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="27" width="38" height="7" rx="3.5"/><path d="M25 27v-9M30 27v-9M35 27v-9M40 27v-9"/></g></symbol>
+    <symbol id="i-cycle" viewBox="0 0 48 48"><circle cx="29" cy="29" r="15" fill="#F2CF5B"/><g fill="none" stroke="#26231F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M38 20A15 15 0 0 0 11 17"/><path d="M10 28a15 15 0 0 0 27 3"/><path d="M11 9v8h8M37 39v-8h-8"/></g></symbol>
+    <symbol id="i-lift" viewBox="0 0 48 48"><circle cx="29" cy="29" r="15" fill="#F2CF5B"/><g fill="none" stroke="#26231F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 33V7M14 17 24 7l10 10"/><path d="M9 41h30"/></g></symbol>
+    <symbol id="i-open" viewBox="0 0 48 48"><circle cx="29" cy="29" r="15" fill="#F2CF5B"/><g fill="none" stroke="#26231F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 22h28v18H10z"/><path d="M8 17 34 7"/><path d="M38 14v-4M42 18h-4"/></g></symbol>
+    <symbol id="i-insert" viewBox="0 0 48 48"><circle cx="29" cy="29" r="15" fill="#F2CF5B"/><g fill="none" stroke="#26231F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M24 5v19M16 16l8 8 8-8"/><path d="M10 30h28v10H10z"/></g></symbol>
+    <symbol id="i-rinse" viewBox="0 0 48 48"><circle cx="29" cy="29" r="15" fill="#F2CF5B"/><g fill="none" stroke="#26231F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 15h20a7 7 0 0 1 7 7v3"/><path d="M7 10v10M14 15V9h6"/><path d="M34 31v2M34 38v2M29 35v2M39 35v2"/></g></symbol>
+    <symbol id="i-power" viewBox="0 0 48 48"><circle cx="29" cy="29" r="15" fill="#F2CF5B"/><g fill="none" stroke="#26231F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M16 14a14 14 0 1 0 16 0"/><path d="M24 6v15"/></g></symbol>
+    <symbol id="i-max" viewBox="0 0 48 48"><circle cx="29" cy="29" r="15" fill="#F2CF5B"/><g fill="none" stroke="#26231F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M11 7v33h26V7"/><path d="M11 15h26" stroke-dasharray="3 4"/><path d="M15 24q4-3 9 0t9 0"/></g></symbol>
+    <symbol id="i-wave" viewBox="0 0 48 48"><circle cx="29" cy="29" r="15" fill="#F2CF5B"/><g fill="none" stroke="#26231F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 18q5-7 10 0t10 0 10 0 9 0"/><path d="M5 30q5-7 10 0t10 0 10 0 9 0"/></g></symbol>
+    <symbol id="i-sensor" viewBox="0 0 48 48"><circle cx="29" cy="29" r="15" fill="#F2CF5B"/><g fill="none" stroke="#26231F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="13" cy="35" r="3"/><path d="M13 25a10 10 0 0 1 10 10"/><path d="M13 16a19 19 0 0 1 19 19"/><path d="M13 7a28 28 0 0 1 28 28"/></g></symbol>
+    <symbol id="i-cal" viewBox="0 0 48 48"><circle cx="29" cy="29" r="15" fill="#F2CF5B"/><g fill="none" stroke="#26231F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="10" width="32" height="30" rx="4"/><path d="M8 19h32M16 6v8M32 6v8"/></g></symbol>
+    <symbol id="i-coin" viewBox="0 0 48 48"><circle cx="29" cy="29" r="15" fill="#F2CF5B"/><g fill="none" stroke="#26231F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="16"/><path d="M16 17l3.5 13 4.5-10 4.5 10L32 17M14 23h20"/></g></symbol>
+    <symbol id="i-layers" viewBox="0 0 48 48"><circle cx="29" cy="29" r="15" fill="#F2CF5B"/><g fill="none" stroke="#26231F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="24" cy="12" rx="15" ry="5"/><path d="M9 22c0 3 7 5 15 5s15-2 15-5M9 32c0 3 7 5 15 5s15-2 15-5"/></g></symbol>
+    <symbol id="i-tank" viewBox="0 0 48 48"><circle cx="29" cy="29" r="15" fill="#F2CF5B"/><g fill="none" stroke="#26231F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 16h32l-3 24H11z"/><path d="M10 26q4-3 7 0t7 0 7 0 7 0"/><path d="M24 6v5"/></g></symbol>
+  </defs>
+</svg>
+
+<section class="hero">
+  <div class="hero-top">
+    <div class="wrap">
+      <p class="brand">한모금<small>무선 고양이 정수기 2.0 L</small></p>
+      <h1>흐르는 물을 좋아하는<br>고양이를 위한 정수기</h1>
+      <p class="lead">충전해서 쓰는 2 L 정수기예요. 고양이가 자주 지나는 곳에 놓아 보세요.</p>
+      <ul class="pills">
+        <li>무선<span>콘센트 없이</span></li>
+        <li>2.0 L<span>물통</span></li>
+        <li>4겹<span>필터</span></li>
+        <li>약 30일<span>센서 모드*</span></li>
+      </ul>
+    </div>
+  </div>
+  <figure><img src="img/hero.jpg" alt="원목 바닥에서 한모금 정수기의 물을 마시는 치즈태비 고양이"></figure>
+  <div class="wrap" data-slice>
+    <div class="why">
+      <h2>처음 사용할 때</h2>
+      <ol>
+        <li><svg class="ic" aria-hidden="true"><use href="#i-insert"/></svg><h3>필터 끼우기</h3><p>필터를 물로 헹군 뒤 급수판 아래에 끼워요.</p></li>
+        <li><svg class="ic" aria-hidden="true"><use href="#i-max"/></svg><h3>물 채우기</h3><p>물통 안쪽의 MAX 수위선까지 채워요.</p></li>
+        <li><svg class="ic" aria-hidden="true"><use href="#i-power"/></svg><h3>전원 켜기</h3><p>급수판을 올리고 버튼을 2초간 눌러요.</p></li>
+      </ol>
+    </div>
+    <p class="note foot">* 약 30일은 완충 후 센서 모드에서의 목표 사용 시간입니다.</p>
+  </div>
+</section>
+
+<section class="sec soft" data-slice>
+  <div class="wrap">
+    <span class="tag">집사 체크리스트</span>
+    <h2 class="title">평소에 물을<br>어떻게 마시나요?</h2>
+    <ul class="check">
+      <li><i></i>수도꼭지에서 떨어지는 물을 유난히 좋아한다</li>
+      <li><i></i>물그릇에 수염이 닿으면 고개를 뺀다</li>
+      <li><i></i>밥그릇 바로 옆의 물은 잘 안 마신다</li>
+      <li><i></i>주로 쉬는 곳이 물그릇과 멀다</li>
+    </ul>
+    <p class="verdict">물의 흐름, 놓는 자리, 그릇 너비를 살펴보세요.</p>
+    <p class="note cap">고양이마다 습관이 다릅니다. 음수량이 걱정된다면 수의사와 상담해 주세요.</p>
+  </div>
+</section>
+
+<section class="sec" data-slice>
+  <div class="wrap">
+    <span class="tag"><svg class="ic" aria-hidden="true"><use href="#i-plug"/></svg>01 · 어디에 둘까</span>
+    <h2 class="title">물그릇은 고양이가<br>자주 쉬는 곳 가까이에</h2>
+    <p class="body">충전식이라 콘센트 위치에 얽매이지 않아요. 고양이가 드나들기 편하고 물그릇이 흔들리지 않는 자리를 골라 보세요.</p>
+    <svg class="plan" role="img" width="732" height="406" viewBox="0 0 732 406" aria-label="정수기 놓을 자리 예시 평면도">
+      <rect x="2" y="2" width="728" height="400" rx="6" fill="#FFFFFF" stroke="#26231F" stroke-width="3"/>
+      <g stroke="#26231F" stroke-width="3"><line x1="462" y1="2" x2="462" y2="150"/><line x1="462" y1="214" x2="462" y2="402"/><line x1="462" y1="236" x2="560" y2="236"/><line x1="626" y1="236" x2="730" y2="236"/></g>
+      <rect x="0" y="130" width="8" height="170" fill="#F2CF5B"/>
+      <rect x="130" y="34" width="230" height="64" rx="12" fill="#E3DACA"/>
+      <rect x="372" y="286" width="62" height="86" rx="6" fill="#E3DACA"/>
+      <circle cx="660" cy="132" r="16" fill="#E3DACA"/>
+      <rect x="610" y="296" width="96" height="70" rx="8" fill="#E3DACA"/>
+      <g font-size="22" fill="#55504A"><text x="245" y="72" text-anchor="middle">소파</text><text x="403" y="334" text-anchor="middle">캣타워</text><text x="660" y="174" text-anchor="middle">밥그릇</text><text x="658" y="337" text-anchor="middle">모래 화장실</text><text x="22" y="122">창</text></g>
+      <g font-size="22" font-weight="700" fill="#26231F"><text x="28" y="40">거실</text><text x="488" y="40">주방</text><text x="488" y="276">욕실 앞</text></g>
+      <g stroke="#26231F" stroke-width="2.5" fill="#F2CF5B"><circle cx="392" cy="140" r="20"/><circle cx="62" cy="230" r="20"/><circle cx="330" cy="342" r="20"/></g>
+      <g font-size="22" font-weight="700" fill="#26231F" text-anchor="middle"><text x="392" y="146">A</text><text x="62" y="236">B</text><text x="330" y="348">C</text></g>
+      <g fill="none" stroke="#6B665F" stroke-width="2" stroke-dasharray="4 4"><circle cx="606" cy="132" r="20"/><circle cx="560" cy="336" r="20"/></g>
+      <g stroke="#6B665F" stroke-width="2.5"><line x1="599" y1="125" x2="613" y2="139"/><line x1="613" y1="125" x2="599" y2="139"/><line x1="553" y1="329" x2="567" y2="343"/><line x1="567" y1="329" x2="553" y2="343"/></g>
+    </svg>
+    <div class="spots">
+      <div>
+        <h3>두기 좋은 자리</h3>
+        <ul>
+          <li><i>A</i><p><b>소파 옆</b><span>아이가 오래 쉬는 곳 가까이</span></p></li>
+          <li><i>B</i><p><b>창가</b><span>고양이가 자주 앉는 자리</span></p></li>
+          <li><i>C</i><p><b>캣타워 아래</b><span>오르내리는 길목에</span></p></li>
+        </ul>
+      </div>
+      <div>
+        <h3>피하면 좋은 자리</h3>
+        <ul>
+          <li><i class="x">×</i><p><b>밥그릇 바로 옆</b><span>밥과 물을 떨어뜨려 두면 더 잘 마시는 아이도 있어요</span></p></li>
+          <li><i class="x">×</i><p><b>화장실 옆</b><span>화장실 가까운 물은 꺼리는 아이도 있어요</span></p></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <figure class="fig" data-slice><img src="img/place.jpg" alt="소파 옆 러그 위 한모금 정수기와 근처에 엎드린 고양이"></figure>
+  <div class="wrap">
+    <ul class="badges">
+      <li><h3>센서 모드*</h3><p>다가오면 물이 흐르고, 자리를 뜨면 멈춥니다.</p></li>
+      <li><h3>1회 충전 약 30일*</h3><p>센서 모드 기준, USB-C로 충전합니다.</p></li>
+    </ul>
+    <p class="note cap">* 기획 사양입니다. 자리 예시는 일반적인 배치 가이드이며 아이마다 다를 수 있습니다.</p>
+  </div>
+</section>
+
+<section class="sec cream" data-slice>
+  <div class="wrap">
+    <span class="tag"><svg class="ic" aria-hidden="true"><use href="#i-bowl"/></svg>02 · 마시는 구조</span>
+    <h2 class="title">물은 잔잔하게,<br>급수판은 넓게</h2>
+    <p class="body">가운데서 솟은 물이 넓은 급수판으로 퍼집니다. 급수판 가장자리까지 물이 얕게 퍼지는 구조입니다.</p>
+  </div>
+  <figure class="fig"><img src="img/product.jpg" alt="버터옐로 배경 위 물이 솟아 흐르는 한모금 정수기"></figure>
+  <div class="wrap" data-slice>
+    <svg class="svgbox" role="img" width="732" height="500" viewBox="0 0 732 500" aria-label="한모금 위에서 본 도면">
+      <circle cx="250" cy="230" r="200" fill="#FFFFFF" stroke="#26231F" stroke-width="1.5"/>
+      <circle cx="250" cy="230" r="170" fill="#E9ECEE" stroke="#26231F" stroke-width="1.5"/>
+      <circle cx="250" cy="230" r="120" fill="none" stroke="#9AA3A8" stroke-width="1" stroke-dasharray="4 6"/>
+      <circle cx="250" cy="230" r="70" fill="none" stroke="#9AA3A8" stroke-width="1" stroke-dasharray="4 6"/>
+      <circle cx="250" cy="230" r="16" fill="#F2CF5B" stroke="#26231F" stroke-width="1.5"/>
+      <g stroke="#26231F" stroke-width="1"><line x1="50" y1="455" x2="450" y2="455"/><line x1="50" y1="447" x2="50" y2="463"/><line x1="450" y1="447" x2="450" y2="463"/></g>
+      <line x1="266" y1="230" x2="484" y2="120" stroke="#26231F" stroke-width="1"/>
+      <line x1="400" y1="230" x2="484" y2="250" stroke="#26231F" stroke-width="1"/>
+      <line x1="440" y1="300" x2="484" y2="370" stroke="#26231F" stroke-width="1"/>
+      <g font-size="26" font-weight="700" fill="#26231F"><text x="496" y="118">물이 솟는 곳</text><text x="496" y="248">스테인리스 급수판</text><text x="496" y="368">본체 지름 200 mm</text></g>
+      <g font-size="22" fill="#6B665F"><text x="496" y="146">가운데서 잔잔하게</text><text x="496" y="276">급수면 지름 170 mm</text><text x="496" y="396">높이 130 mm</text></g>
+      <text x="250" y="492" font-size="22" fill="#55504A" text-anchor="middle">지름 200 mm</text>
+    </svg>
+    <ul class="badges">
+      <li><h3>펌프 소음 목표*</h3><p>1 m 거리에서 27 dB를 목표로 한 기획값</p></li>
+      <li><h3>물 부족 시 자동 정지*</h3><p>물이 MIN 선 아래로 내려가면 작동을 멈춥니다. 수위선 위치는 아래 구조도에서 확인할 수 있어요.</p></li>
+    </ul>
+    <p class="note cap">* 도면 치수와 동작 설명은 기획 사양입니다. 소음은 측정값이 아닙니다.</p>
+  </div>
+</section>
+
+<section class="sec" data-slice>
+  <div class="wrap">
+    <span class="tag"><svg class="ic" aria-hidden="true"><use href="#i-layers"/></svg>03 · 물이 지나는 길</span>
+    <h2 class="title">필터를 통과하는<br>네 단계</h2>
+    <ul class="filter4">
+      <li><svg class="ic" aria-hidden="true"><use href="#i-hair"/></svg><span>01 · 스테인리스 망</span><b>털</b></li>
+      <li><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg><span>02 · 스펀지</span><b>이물질</b></li>
+      <li><svg class="ic" aria-hidden="true"><use href="#i-smell"/></svg><span>03 · 활성탄</span><b>냄새 저감</b></li>
+      <li><svg class="ic" aria-hidden="true"><use href="#i-drop"/></svg><span>04 · 이온교환수지</span><b>미네랄 저감</b></li>
+    </ul>
+  </div>
+  <figure class="fig" data-slice><img src="img/filter.jpg" alt="손바닥 위의 원형 필터 카트리지"></figure>
+  <div class="wrap">
+    <ul class="chips">
+      <li><svg class="ic" aria-hidden="true"><use href="#i-cycle"/></svg><b>2~4주 교체</b></li>
+      <li><svg class="ic" aria-hidden="true"><use href="#i-insert"/></svg><b>급수판 아래에 장착</b></li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec" data-slice>
+  <div class="wrap">
+    <span class="tag">04 · 작동 모드</span>
+    <h2 class="title">연속 모드와<br>센서 모드</h2>
+    <ul class="modes2">
+      <li><svg class="ic" aria-hidden="true"><use href="#i-wave"/></svg><div><span>연속 모드</span><b>계속 흐름</b></div><p class="num">약 2일<sup>*</sup></p></li>
+      <li class="hl"><svg class="ic" aria-hidden="true"><use href="#i-sensor"/></svg><div><span>센서 모드</span><b>다가오면 흐름</b></div><p class="num">약 30일<sup>*</sup></p></li>
+    </ul>
+    <p class="note cap">전원 버튼을 짧게 한 번 누르면 모드가 바뀌어요. 사용 시간은 완충 후 기획값입니다.</p>
+  </div>
+</section>
+
+<section class="sec cream" data-slice>
+  <div class="wrap">
+    <span class="tag"><svg class="ic" aria-hidden="true"><use href="#i-split"/></svg>05 · 세척과 관리</span>
+    <h2 class="title">씻는 부위와<br>갈아 끼우는 부위</h2>
+  </div>
+  <figure class="wrap assembly" id="assembly">
+    <div class="assembly-board">
+      <div class="assembly-drawing" aria-hidden="true">
+        <div class="tray"></div>
+        <div class="insert"></div>
+        <div class="module"><span>USB-C</span><b>4,000 mAh</b></div>
+        <div class="tank"><span>MAX</span><span>MIN</span></div>
+      </div>
+      <ol class="assembly-labels">
+        <li><b>급수판</b><span>물에 헹궈 세척</span></li>
+        <li><b>필터 카트리지</b><span>급수판 아래에 끼우고 2~4주마다 교체</span></li>
+        <li><b>충전식 펌프 모듈</b><span>센서·배터리 내장, 꺼내서 USB-C 충전</span></li>
+        <li><b>2.0 L 물통</b><span>MAX까지 채우고,<br>MIN 아래에서 자동 정지</span></li>
+      </ol>
+    </div>
+    <figcaption class="note cap">부품 위치와 물통의 MAX·MIN 수위선입니다. 제품 구조를 설명하기 위한 도면이에요.</figcaption>
+  </figure>
+  <div class="wrap" data-slice>
+    <h3 class="sub"><svg class="ic" aria-hidden="true"><use href="#i-brush"/></svg>펌프 청소 <small>2주에 한 번</small></h3>
+    <ol class="flow">
+      <li><svg class="ic" aria-hidden="true"><use href="#i-lift"/></svg><b>꺼내기</b></li>
+      <li><svg class="ic" aria-hidden="true"><use href="#i-open"/></svg><b>커버 열기</b></li>
+      <li><svg class="ic" aria-hidden="true"><use href="#i-brush"/></svg><b>솔질</b></li>
+      <li><svg class="ic" aria-hidden="true"><use href="#i-insert"/></svg><b>끼우기</b></li>
+    </ol>
+    <p class="note cap">전원을 끄고 모듈을 꺼낸 뒤 흡입구를 솔로 닦으세요. 충전부에 물이 닿지 않게 하고, 완전히 말린 뒤 충전하세요.</p>
+
+    <h3 class="sub"><svg class="ic" aria-hidden="true"><use href="#i-cal"/></svg>관리 주기</h3>
+    <ol class="cycle">
+      <li><svg class="ic" aria-hidden="true"><use href="#i-cup"/></svg><span>매일</span><b>물 교체</b></li>
+      <li><svg class="ic" aria-hidden="true"><use href="#i-sponge"/></svg><span>2~3일</span><b>상판·물통</b></li>
+      <li><svg class="ic" aria-hidden="true"><use href="#i-brush"/></svg><span>2주</span><b>펌프</b></li>
+      <li><svg class="ic" aria-hidden="true"><use href="#i-layers"/></svg><span>2~4주</span><b>필터</b></li>
+    </ol>
+
+    <h3 class="sub"><svg class="ic" aria-hidden="true"><use href="#i-coin"/></svg>필터 유지비</h3>
+    <ul class="stats">
+      <li><span>한 달</span><b class="num">1~2<small>개</small></b></li>
+      <li><span>1년</span><b class="num">13~26<small>개</small></b></li>
+      <li><span>교체용 4개입</span><b class="num">9,900<small>원</small></b></li>
+      <li class="hl"><span>1년 유지비</span><b class="num">3.2~6.4<small>만원</small></b></li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec proof" data-slice>
+  <div class="wrap">
+    <span class="tag">배터리와 소음</span>
+    <h2 class="title">배터리 사용 시간과<br>펌프 소음</h2>
+    <p class="body">센서 모드 약 30일과 소음 27 dB는 개발 목표입니다. 아래는 시험에 적용할 조건입니다.</p>
+    <ul class="pf">
+      <li>
+        <p class="st">예시 값</p>
+        <h3><svg class="ic" aria-hidden="true"><use href="#i-sensor"/></svg>배터리</h3>
+        <p class="big">30<small>일 내외</small></p>
+        <dl>
+          <div><dt>모드</dt><dd>센서 모드 · 완충 후 멈출 때까지</dd></div>
+          <div><dt>조건</dt><dd>고양이 1마리 · 하루 24회 접근과 약 19분 급수를 가정</dd></div>
+          <div><dt>환경</dt><dd>실내 22℃ · 리튬이온 4,000&nbsp;mAh</dd></div>
+        </dl>
+      </li>
+      <li>
+        <p class="st">예시 값</p>
+        <h3><svg class="ic" aria-hidden="true"><use href="#i-wave"/></svg>소음</h3>
+        <p class="big">27<small>dB</small></p>
+        <dl>
+          <div><dt>위치</dt><dd>본체에서 1&nbsp;m · 물이 흐르는 동안</dd></div>
+          <div><dt>조건</dt><dd>조용한 방(주변 소음 22&nbsp;dB) · 물 MAX</dd></div>
+          <div><dt>상태</dt><dd>상판과 필터를 장착한 상태</dd></div>
+        </dl>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec cream" data-slice>
+  <div class="wrap">
+    <span class="tag">집사 질문</span>
+    <h2 class="title">자주 묻는 질문</h2>
+    <dl class="buyer-answers">
+      <div><dt>두 마리가 같이 쓸 때는 무엇을 확인하나요?</dt><dd>물은 매일 갈고, 수위가 빨리 내려가면 자주 보충해 주세요. 센서가 더 자주 켜지면 완충 후 사용 시간은 짧아질 수 있어요.</dd></div>
+      <div><dt>물은 어디까지 채우나요?</dt><dd>MAX 선까지 채워 주세요. MIN 아래로 내려가면 급수를 멈추도록 설계했습니다.</dd></div>
+      <div><dt>충전은 어떻게 하나요?</dt><dd>펌프 모듈을 꺼내 충전부를 완전히 말린 뒤 USB-C 케이블을 연결하세요.</dd></div>
+      <div><dt>교체 필터도 들어 있나요?</dt><dd>구성품에 기본 필터 1개를 포함하는 기획입니다. 추가 필터는 별도예요.</dd></div>
+      <div><dt>고장 나면 어떻게 하나요?</dt><dd>펌프와 배터리를 포함한 1년 무상 보증을 검토 중이에요. 세부 기준은 판매 전에 확정합니다.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="sec spec" data-slice>
+  <div class="wrap">
+    <span class="tag">상품 정보</span>
+    <h2 class="title">한모금 무선 고양이 정수기</h2>
+    <p class="body">모델 HM-20 · 가상 제품 사양</p>
+    <table class="info">
+      <tr><th scope="row">품명·모델</th><td>한모금 무선 고양이 정수기 2.0 L / HM-20</td></tr>
+      <tr><th scope="row">크기·무게</th><td>본체 지름 200 mm · 높이 130 mm · 급수면 지름 170 mm · 약 1.1 kg(물 제외)</td></tr>
+      <tr><th scope="row">물통 용량</th><td>2.0 L (MAX 선 기준)</td></tr>
+      <tr><th scope="row">필터</th><td>4겹 — 스테인리스 망 · 스펀지 · 활성탄 · 이온교환수지 / 2~4주마다 교체</td></tr>
+      <tr><th scope="row">배터리·충전</th><td>리튬이온 4,000 mAh · 탈착형 펌프 모듈 · USB-C 입력 5 V 2 A</td></tr>
+      <tr><th scope="row">사용 시간</th><td>센서 모드 약 30일 · 연속 모드 약 2일*</td></tr>
+      <tr><th scope="row">구성·재질</th><td>급수판(스테인리스 304) · 물통(PP) · 충전식 펌프 모듈 · 필터 1개 · USB-C 케이블</td></tr>
+      <tr><th scope="row">보증</th><td>1년 무상 보증 (펌프·배터리 포함)*</td></tr>
+      <tr class="tbd"><th scope="row">판매 전 확정</th><td>완충 시간, KC 인증, 제조자·제조국·출시 연월, A/S 연락처</td></tr>
+    </table>
+    <p class="note cap">* 1회 충전 약 30일은 센서 모드 기준입니다. 배터리 사용 시간, 소음 27 dB, 필터 가격, 1년 보증은 실제 제품을 가정한 기획 예시입니다. 1년 유지비는 필터 13~26개(2~4주마다 교체) × 개당 약 2,475원으로 계산했습니다. 사진은 AI 생성 이미지입니다.</p>
+  </div>
+</section>
+
+<section class="closing2" data-slice>
+  <div class="wrap">
+    <p class="brand">한모금<small>무선 고양이 정수기 2.0 L</small></p>
+    <h2>무선 정수기 HM-20</h2>
+    <ul class="recap">
+      <li><svg class="ic" aria-hidden="true"><use href="#i-plug"/></svg><b>무선</b><span>콘센트 없이</span></li>
+      <li><svg class="ic" aria-hidden="true"><use href="#i-tank"/></svg><b>2.0 L</b><span>MAX 수위 기준</span></li>
+      <li><svg class="ic" aria-hidden="true"><use href="#i-layers"/></svg><b>4겹 필터</b><span>2~4주 교체</span></li>
+      <li><svg class="ic" aria-hidden="true"><use href="#i-split"/></svg><b>3부분 분리</b><span>부위별 세척</span></li>
+    </ul>
+    <p class="fine2">한모금은 가상 브랜드입니다 · 비판매 기획 제품</p>
+  </div>
+</section>
+
+</body>
+</html>

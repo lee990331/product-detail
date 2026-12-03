@@ -1,0 +1,22 @@
+/* v2 base: reset, 860px canvas, footnote style only. Each page owns its section components and fonts.
+   Pages set --bg --ink --mute --line --accent and --body (body font stack). */
+@font-face {
+  font-family: "Pretendard Variable";
+  font-weight: 45 920;
+  font-display: block;
+  src: url("_assets/PretendardVariable.woff2") format("woff2");
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; width: 860px; }
+body {
+  font-family: var(--body, "Pretendard Variable", sans-serif);
+  font-size: 22px; line-height: 1.6;
+  word-break: keep-all; -webkit-font-smoothing: antialiased;
+  background: var(--bg); color: var(--ink);
+}
+img { display: block; width: 100%; height: auto; }
+h1, h2, h3, h4, p, ul, ol, dl, dd, figure, table, blockquote { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+.wrap { padding-left: 64px; padding-right: 64px; }
+.num { font-variant-numeric: tabular-nums; }
+.note { font-size: 18px; line-height: 1.5; color: var(--mute); }

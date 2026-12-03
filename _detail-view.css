@@ -1,0 +1,19 @@
+html {
+  width: 100%;
+  margin: 0;
+  background: #f6f7f9;
+}
+
+body {
+  width: 100%;
+  max-width: 860px;
+  margin: 0 auto;
+}
+
+@media screen and (min-width: 862px) {
+  body { box-shadow: 0 0 0 1px #dcdfe4; }
+}
+
+@media print {
+  html { background: #fff; }
+}
