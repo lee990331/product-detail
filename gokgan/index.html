@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="아침곡간 오트 &amp; 흑임자 그래놀라 상세페이지. 먹는 법 세 가지, 재료 비율, 영양 정보를 한 페이지에 정리한 가상 브랜드 기획안입니다.">
 <title>아침곡간 오트 &amp; 흑임자 그래놀라 · 상세페이지 v4</title>
 <meta name="render-fonts" content="Pretendard Variable:400;Gowun Batang:400,700">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -98,8 +99,9 @@
   .card .side h3 { margin-top: 10px; font-size: 30px; line-height: 1.3; letter-spacing: -0.03em; }
   .card .main { padding: 32px 32px 30px; }
   .card dl { border-bottom: 1px solid var(--line); padding-bottom: 16px; }
-  .card dl div { display: grid; grid-template-columns: auto 1fr auto; gap: 12px; align-items: baseline; padding: 6px 0; font-size: 23px; }
-  .card dl i { border-bottom: 1.5px dotted var(--line); transform: translateY(-6px); }
+  .card dl div { display: flex; gap: 12px; align-items: baseline; padding: 6px 0; font-size: 23px; }
+  .card dl dt, .scene dl dt { flex: 1; display: flex; gap: 12px; align-items: baseline; }
+  .card dl dt::after, .scene dl dt::after { content: ""; flex: 1; border-bottom: 1.5px dotted var(--line); transform: translateY(-6px); }
   .card dd { font-family: var(--serif); font-weight: 700; font-variant-numeric: tabular-nums; }
   .card .how { margin-top: 16px; font-size: 24px; line-height: 1.7; color: var(--mute); }
 
@@ -161,8 +163,7 @@
   .scene .tx span { font-family: var(--serif); font-size: 21px; letter-spacing: 0.06em; color: var(--accent); }
   .scene h3 { margin-top: 10px; font-size: 29px; line-height: 1.35; letter-spacing: -0.03em; }
   .scene dl { margin-top: 18px; border-top: 1px solid var(--line); padding-top: 10px; }
-  .scene dl div { display: grid; grid-template-columns: auto 1fr auto; gap: 12px; align-items: baseline; padding: 4px 0; font-size: 22px; }
-  .scene dl i { border-bottom: 1.5px dotted var(--line); transform: translateY(-6px); }
+  .scene dl div { display: flex; gap: 12px; align-items: baseline; padding: 4px 0; font-size: 22px; }
   .scene dd { font-family: var(--serif); font-weight: 700; font-variant-numeric: tabular-nums; }
 
   /* v3.1: icons */
@@ -326,6 +327,7 @@
 <link rel="stylesheet" href="../_detail-view.css">
 <link rel="icon" href="data:,"></head>
 <body>
+<main>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
     <!-- Gokgan icon set: 48 grid, warm brown line, wheat spot -->
@@ -379,7 +381,7 @@
         <div class="tx">
           <span>01 · 요거트 볼</span>
           <h3>그릭요거트에<br>먹기 직전 올리기</h3>
-          <dl><div><dt>그릭요거트</dt><i></i><dd>150 g</dd></div><div><dt>그래놀라</dt><i></i><dd>40 g</dd></div><div><dt>제철 과일</dt><i></i><dd>한 줌</dd></div></dl>
+          <dl><div><dt>그릭요거트</dt><dd>150 g</dd></div><div><dt>그래놀라</dt><dd>40 g</dd></div><div><dt>제철 과일</dt><dd>한 줌</dd></div></dl>
         </div>
       </article>
       <article class="scene">
@@ -387,7 +389,7 @@
         <div class="tx">
           <span>02 · 우유 한 그릇</span>
           <h3>그래놀라에<br>차가운 우유 붓기</h3>
-          <dl><div><dt>차가운 우유</dt><i></i><dd>200 mL</dd></div><div><dt>그래놀라</dt><i></i><dd>40 g</dd></div></dl>
+          <dl><div><dt>차가운 우유</dt><dd>200 mL</dd></div><div><dt>그래놀라</dt><dd>40 g</dd></div></dl>
         </div>
       </article>
       <article class="scene">
@@ -395,7 +397,7 @@
         <div class="tx">
           <span>03 · 그대로 한 줌</span>
           <h3>차 곁에<br>한 줌 덜어 먹기</h3>
-          <dl><div><dt>그래놀라</dt><i></i><dd>한 줌</dd></div></dl>
+          <dl><div><dt>그래놀라</dt><dd>한 줌</dd></div></dl>
         </div>
       </article>
     </div>
@@ -525,5 +527,6 @@
   </div>
 </section>
 
+</main>
 </body>
 </html>
